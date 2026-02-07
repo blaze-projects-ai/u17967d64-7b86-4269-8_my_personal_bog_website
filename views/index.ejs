@@ -1,0 +1,38 @@
+<%- include('partials/header', { categories, activeCategory }) %>
+
+<% if (activeCategory) { %>
+  <h1 class="page-heading"><%= activeCategory %></h1>
+  <p class="page-subheading"><%= posts.length %> post<%= posts.length !== 1 ? 's' : '' %> in this category</p>
+<% } else { %>
+  <h1 class="page-heading">Latest Posts</h1>
+  <p class="page-subheading">Thoughts on technology, lifestyle, and more</p>
+<% } %>
+
+<div class="categories">
+  <a href="/" class="category-tag <%= !activeCategory ? 'active' : '' %>">All</a>
+  <% categories.forEach(cat => { %>
+    <a href="/?category=<%= encodeURIComponent(cat) %>"
+       class="category-tag <%= activeCategory === cat ? 'active' : '' %>"><%= cat %></a>
+  <% }) %>
+</div>
+
+<div class="post-list">
+  <% posts.forEach(post => { %>
+    <article class="post-card">
+      <div class="post-card__date"><%= new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></div>
+      <h2 class="post-card__title"><a href="/post/<%= post.id %>"><%= post.title %></a></h2>
+      <p class="post-card__excerpt"><%= post.excerpt %></p>
+      <div class="post-card__categories">
+        <% post.categories.forEach(cat => { %>
+          <a href="/?category=<%= encodeURIComponent(cat) %>" class="category-tag"><%= cat %></a>
+        <% }) %>
+      </div>
+    </article>
+  <% }) %>
+</div>
+
+<% if (posts.length === 0) { %>
+  <p style="text-align:center; color: var(--color-text-muted); padding: 3rem 0;">No posts found in this category.</p>
+<% } %>
+
+<%- include('partials/footer') %>

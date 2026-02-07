@@ -1,0 +1,24 @@
+<% const pageTitle = post.title; %>
+<%- include('partials/header', { categories, activeCategory: null, pageTitle }) %>
+
+<article>
+  <div class="post-header">
+    <div class="post-header__date"><%= new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></div>
+    <h1 class="post-header__title"><%= post.title %></h1>
+    <div class="post-header__categories">
+      <% post.categories.forEach(cat => { %>
+        <a href="/?category=<%= encodeURIComponent(cat) %>" class="category-tag"><%= cat %></a>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="post-content">
+    <%- renderMarkdown(post.content) %>
+  </div>
+
+  <div class="post-back">
+    <a href="/">&larr; Back to all posts</a>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

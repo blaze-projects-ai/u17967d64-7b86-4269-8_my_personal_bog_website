@@ -1,0 +1,17 @@
+{
+  "name": "my-personal-blog",
+  "version": "1.0.0",
+  "description": "A simple blog with posts, categories, and clean reading experience",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node test/blog.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^4.0.1",
+    "express": "^5.2.1"
+  }
+}

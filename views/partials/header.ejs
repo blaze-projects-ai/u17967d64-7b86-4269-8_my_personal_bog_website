@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — ' : '' %>My Personal Blog</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <div class="site-title"><a href="/">My Personal Blog</a></div>
+      <nav class="site-nav">
+        <a href="/" class="<%= typeof activeCategory === 'undefined' || activeCategory === null ? 'active' : '' %>">All Posts</a>
+        <% categories.forEach(cat => { %>
+          <a href="/?category=<%= encodeURIComponent(cat) %>"
+             class="<%= activeCategory === cat ? 'active' : '' %>"><%= cat %></a>
+        <% }) %>
+      </nav>
+    </div>
+  </header>
+  <main>
